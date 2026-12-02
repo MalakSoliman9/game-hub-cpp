@@ -1,0 +1,24 @@
+// File with team details and who did which part of the code
+SECTION:       S25,26,27,28
+
+ZIP_FILE:      CS213_A2_Part2_S25,26,27,28_20251200_20250689_20250012_20250667.zip
+
+ID1:           20251200
+NAME1:         Sohila Ayman Mostafa
+FILES1:        Memory.h, Memory.cpp
+
+ID2:           20250689
+NAME2:         Mai Khaled Gomaa
+FILES2:        CPU.h, CPU.cpp
+
+ID3:           20250012
+NAME3:         Ahmed Osama Mohamed
+FILES3:        Machine.h, Machine.cpp
+
+ID4:           20250667
+NAME4:         Malak Mahmoud Saad El-Din
+FILES4:        A2-S05-IDs.cpp
+
+GITHUB:        https://github.com/...
+VIDEO_DESIGN:  https://youtube.com/...
+VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)

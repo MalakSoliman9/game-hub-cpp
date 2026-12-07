@@ -10,4 +10,5 @@ add_executable(gameHub
     src/main.cpp
     src/XO_Game.cpp
     src/Memory_Game.cpp
+    src/numerical.cpp
 )

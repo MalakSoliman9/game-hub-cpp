@@ -1,5 +1,6 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
+#include "numerical.h"
 #include "Memory_Game.h"
 
 #include <cctype>
@@ -34,6 +35,14 @@ vector<GameEntry> build_games() {
           "The first player to get three marks in a row, column or diagonal wins.\n"
           "Enter your move as: row column (each from 0 to 2).",
           play_game<char, XOBoard, XOConsoleUI> },
+
+        { "Numerical Tic-Tac-Toe",
+          "Player 1 plays the odd numbers (1, 3, 5, 7, 9), Player 2 plays the even numbers (2, 4, 6, 8).\n"
+          "Players alternate placing one number in an empty cell, and each number can be used only once.\n"
+          "The first player to complete a row, column or diagonal that sums to exactly 15 wins.\n"
+          "If the board fills up and no line sums to 15, the game is a draw.\n"
+          "Enter your move as: row column number (for example: 0 1 5).",
+          play_game<int, NUMBoard, NUMConsoleUI> },
 
         { "Memory Tic-Tac-Toe",
           "Same as classic X-O, but every mark is HIDDEN (shown as #) once it is placed.\n"

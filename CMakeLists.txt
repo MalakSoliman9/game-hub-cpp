@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 4.1)
+project(Game_Hub LANGUAGES CXX)
+
+set(CMAKE_C++_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include_directories(include)
+
+add_executable(gameHub 
+    src/main.cpp
+    src/XO_Game.cpp
+    src/Memory_Game.cpp
+)

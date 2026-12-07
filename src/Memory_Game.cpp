@@ -20,7 +20,7 @@ bool MemoryBoard::update_board(const bgf::Move<char>& move) {
         return false;
     }
 
-    board[x][y] = sym;
+    board[x][y]= sym;
     ++n_moves;
     return true;
 }

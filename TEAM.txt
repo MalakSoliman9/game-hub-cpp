@@ -1,7 +1,6 @@
-// File with team details and who did which part of the code
 SECTION:       S25,26,27,28
 
-ZIP_FILE:      CS213_A2_Part2_S25,26,27,28_20251200_20250689_20250012_20250667.zip
+ZIP_FILE:      A3_S25,26_Part1_Maya_20250012_20251200_20250689_20250667.zip
 
 ID1:           20251200
 NAME1:         Sohila Ayman Mostafa

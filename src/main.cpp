@@ -1,5 +1,7 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
+#include "Tictac5_Game.h"
+#include "Word_Game.h"
 #include "numerical.h"
 #include "Memory_Game.h"
 
@@ -7,11 +9,18 @@
 #include <functional>
 #include <iostream>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
-using namespace std;
+using namespace std; // safe here: main.cpp only, after all includes
 
+// ============================================================
+// Generic launcher: every game is wired exactly the same way.
+//   T      -> cell type of the game (char, int, ...)
+//   BoardT -> the game's Board class
+//   UIT    -> the game's ConsoleUI class
+// ============================================================
 template <typename T, typename BoardT, typename UIT>
 void play_game() {
     auto ui = make_shared<UIT>();
@@ -22,19 +31,44 @@ void play_game() {
     game.run();
 }
 
+// ============================================================
+// One entry in the menu
+// ============================================================
 struct GameEntry {
     string name;
     string rules;
     function<void()> launch;
 };
 
+// ============================================================
+// THE GAME REGISTRY - to add a game, add ONE entry here.
+// (If a game needs special setup, write its own function and
+//  put it in `launch` instead of play_game<...>.)
+// ============================================================
 vector<GameEntry> build_games() {
     return {
-        { "Classic X-O (3x3)",
+        { "Classic X-O",
           "Players take turns placing X or O on a 3x3 grid.\n"
           "The first player to get three marks in a row, column or diagonal wins.\n"
           "Enter your move as: row column (each from 0 to 2).",
           play_game<char, XOBoard, XOConsoleUI> },
+
+        { "5x5 Tic-Tac-Toe",
+          "Players take turns placing X or O on a 5x5 grid until only one cell is left empty (24 moves).\n"
+          "Every three-in-a-row sequence scores a point for its owner (horizontal, vertical or diagonal).\n"
+          "A row of four counts as two sequences, a row of five as three.\n"
+          "The player with the most sequences wins; equal scores are a draw.\n"
+          "Enter your move as: row column (each from 0 to 4).",
+          play_game<char, Tictac5Board, Tictac5ConsoleUI> },
+
+        { "Word Tic-Tac-Toe",
+          "Players take turns placing ANY letter in an empty cell of a 3x3 grid.\n"
+          "The first player who forms a valid 3-letter word (listed in dic.txt) in a row, column\n"
+          "or diagonal wins. Words are read left-to-right and top-to-bottom.\n"
+          "If the board fills up without a word, the game is a draw.\n"
+          "Enter your move as: row column letter (for example: 1 2 T).\n"
+          "Needs dic.txt in the project folder (or next to the .exe).",
+          play_game<char, WordBoard, WordConsoleUI> },
 
         { "Numerical Tic-Tac-Toe",
           "Player 1 plays the odd numbers (1, 3, 5, 7, 9), Player 2 plays the even numbers (2, 4, 6, 8).\n"
@@ -50,14 +84,20 @@ vector<GameEntry> build_games() {
           "The first player to align three of their marks wins; a full board is a draw.\n"
           "Enter your move as: row column (each from 0 to 2).",
           play_game<char, MemoryBoard, MemoryConsoleUI> },
+
+        // Example for a new game:
+        // { "My new game", "rules text...", play_game<char, MyBoard, MyConsoleUI> },
     };
 }
 
+// ============================================================
 // Input helpers (always read whole lines, never leave junk behind)
+// ============================================================
 static bool is_blank(const string& s) {
     return s.find_first_not_of(" \t\r\n") == string::npos;
 }
 
+// Reads an integer in [lo, hi]. Returns false if the input stream is closed.
 bool read_choice(const string& prompt, int lo, int hi, int& out) {
     cout << prompt;
     string line;
@@ -73,7 +113,7 @@ bool read_choice(const string& prompt, int lo, int hi, int& out) {
             }
         }
         catch (...) {
-            // not a number --> fall through to the error message
+            // not a number -> fall through to the error message
         }
         cout << "Invalid choice. Enter a number from " << lo << " to " << hi << ": ";
     }
@@ -122,9 +162,17 @@ void game_menu(const GameEntry& game) {
             continue;
         }
 
+        bool failed = false;
         do {
-            game.launch();
-        } while (ask_yes_no("\nPlay again? (y/n): "));
+            try {
+                game.launch();
+            }
+            catch (const exception& e) {
+                // e.g. Word Tic-Tac-Toe could not find dic.txt
+                cout << "\nCould not start the game: " << e.what() << "\n";
+                failed = true;
+            }
+        } while (!failed && ask_yes_no("\nPlay again? (y/n): "));
     }
 }
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "BoardGame_Framework.h"
+#include "AILevel.h"
 #include <array>
 #include <memory>
 #include <optional>
@@ -28,17 +29,25 @@ public:
     std::vector<std::vector<char>> get_display_matrix() const override;
 };
 
-// Smart AI: Minimax on a cloned copy of the real board.
-// It plays like a player with perfect memory of every hidden mark.
-class MemoryMinimaxPlayer : public bgf::Player<char> {
+// Smart AI: Minimax on a cloned copy of the board, but the level controls its MEMORY.
+//   Easy   : forgets about half of the hidden marks every turn + 25% random moves
+//   Medium : forgets about 10% of the hidden marks every turn
+//   Hard   : perfect memory (never forgets, never makes mistakes)
+class MemoryMinimaxPlayer : public LeveledAIPlayer<char> {
 private:
+    bgf::Player<char> self_probe; // used only to ask the board "is this symbol winning?"
+    bgf::Player<char> opp_probe;
+
     char opponent_symbol() const;
-    int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
+    double forget_chance() const;
+    int minimax(bgf::Board<char>& sim_board, int ply, bool is_maximizing) const;
+
+protected:
+    std::optional<bgf::Move<char>> choose_best_move() override;
+    double mistake_chance() const override;
 
 public:
-    MemoryMinimaxPlayer(std::string name, char symbol);
-
-    std::optional<bgf::Move<char>> choose_move() override;
+    MemoryMinimaxPlayer(std::string name, char symbol, AILevel level = AILevel::HARD);
 };
 
 class MemoryConsoleUI : public bgf::ConsoleUI<char> {

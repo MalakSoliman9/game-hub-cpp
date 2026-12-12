@@ -13,4 +13,6 @@ add_executable(gameHub
     src/numerical.cpp
     src/Tictac5_Game.cpp
     src/Word_Game.cpp
+    "src/Misere Game.cpp"
+    "src/Diamond Game.cpp"
 )

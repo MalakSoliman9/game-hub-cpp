@@ -4,6 +4,8 @@
 #include "Word_Game.h"
 #include "numerical.h"
 #include "Memory_Game.h"
+#include "Misere Game.h"
+#include "Diamond Game.h"
 
 #include <cctype>
 #include <functional>
@@ -69,6 +71,21 @@ vector<GameEntry> build_games() {
           "Enter your move as: row column letter (for example: 1 2 T).\n"
           "Needs dic.txt in the project folder (or next to the .exe).",
           play_game<char, WordBoard, WordConsoleUI> },
+        
+        { "Misere Tic-Tac-Toe",
+          "Players take turns placing X or O on a 3x3 grid.\n"
+          "The player who completes three marks in a row, column or diagonal LOSES.\n"
+          "If the board fills up without either player completing three in a line, the game is a draw.\n"
+          "Enter your move as: row column (each from 0 to 2).",
+          play_game<char, MisereBoard, MisereConsoleUI> },
+        
+        { "Diamond Tic-Tac-Toe",
+          "Players take turns placing X or O on a diamond-shaped board "
+          "with 25 playable cells arranged in 7 rows.\n"
+          "A player wins by completing a line of 3 and a line of 4 marks.\n"
+          "The two lines must be in different directions.\n"
+          "Enter your move as: row column (from 0 to 6).",
+          play_game<char, DiamondBoard, DiamondConsoleUI> },
 
         { "Numerical Tic-Tac-Toe",
           "Player 1 plays the odd numbers (1, 3, 5, 7, 9), Player 2 plays the even numbers (2, 4, 6, 8).\n"

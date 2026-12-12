@@ -1,6 +1,7 @@
 #pragma once
- 
+
 #include "BoardGame_Framework.h" // Your bgf header
+#include "AILevel.h"             // shared AI levels (Easy / Medium / Hard)
 #include <array>
 #include <memory>
 #include <optional>
@@ -23,15 +24,26 @@ public:
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 };
 
-class XOMinimaxPlayer : public bgf::Player<char> {
+// Minimax AI with difficulty levels.
+//   Easy   : sees 2 moves ahead (blocks obvious threats) + 30% random mistakes
+//   Medium : sees 5 moves ahead, never makes random mistakes (can only miss deep forks)
+//   Hard   : searches the whole game, never makes mistakes (unbeatable)
+class XOMinimaxPlayer : public LeveledAIPlayer<char> {
 private:
+    bgf::Player<char> self_probe; // used only to ask the board "is this symbol winning?"
+    bgf::Player<char> opp_probe;
+
     char opponent_symbol() const;
-    int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
+    int search_depth() const;
+    int minimax(bgf::Board<char>& sim_board, int depth_left, int ply, bool is_maximizing) const;
+
+protected:
+    std::optional<bgf::Move<char>> choose_best_move() override;
+    double mistake_chance() const override;
 
 public:
-    XOMinimaxPlayer(std::string name, char symbol);
-
-    std::optional<bgf::Move<char>> choose_move() override;
+    // The level is optional (Hard by default) so existing code, like the Windows GUI, still works
+    XOMinimaxPlayer(std::string name, char symbol, AILevel level = AILevel::HARD);
 };
 
 class XOConsoleUI : public bgf::ConsoleUI<char> {

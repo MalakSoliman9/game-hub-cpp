@@ -6,8 +6,9 @@
 #include <random>
 #include <string>
 #include <vector>
+#include<AILevel>
 
-enum class AIDifficulty { EASY, HARD, SO_HARD };
+
 
 class FourByFourBoard : public bgf::Board<char> {
 private:

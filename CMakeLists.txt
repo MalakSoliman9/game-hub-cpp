@@ -16,4 +16,6 @@ add_executable(gameHub
     "src/Misere Game.cpp"
     "src/Diamond Game.cpp"
     "src/Infinity Game.cpp"
+    src/FourByFour.cpp
+    src/pyramids.cpp
 )

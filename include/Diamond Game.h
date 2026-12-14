@@ -2,7 +2,6 @@
 
 #include "BoardGame_Framework.h"
 #include "AILevel.h"
-
 #include <array>
 #include <memory>
 #include <optional>

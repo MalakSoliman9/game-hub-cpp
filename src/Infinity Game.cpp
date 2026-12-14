@@ -1,6 +1,4 @@
-
 #include "Infinity Game.h"
-
 #include <algorithm>
 #include <iostream>
 #include <limits>

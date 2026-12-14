@@ -81,11 +81,11 @@ vector<GameEntry> build_games() {
           play_game<char, MisereBoard, MisereConsoleUI> },
         
         { "Diamond Tic-Tac-Toe",
-          "Players take turns placing X or O on a diamond-shaped board "
-          "with 25 playable cells arranged in 7 rows.\n"
+          "Players take turns placing X or O on a 5x5 grid arranged in a diamond shape.\n"
+          "The board contains 13 playable cells.\n"
           "A player wins by completing a line of 3 and a line of 4 marks.\n"
           "The two lines must be in different directions.\n"
-          "Enter your move as: row column (from 0 to 6).",
+          "Enter your move as: row column (from 0 to 4).",
           play_game<char, DiamondBoard, DiamondConsoleUI> },
 
         { "Numerical Tic-Tac-Toe",

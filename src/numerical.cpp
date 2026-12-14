@@ -1,4 +1,3 @@
-
 #include "numerical.h"
 #include <algorithm>
 #include <iostream>

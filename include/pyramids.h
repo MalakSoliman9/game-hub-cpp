@@ -6,7 +6,7 @@
 #include <random>
 #include <string>
 #include <vector>
-#include<AILevel>
+#include"AILevel.h"
 
 
 
@@ -27,24 +27,23 @@ public:
 };
 
 
-class pyramidsMinimaxPlayer : public bgf::Player<char> {
+class pyramidsMinimaxPlayer : public LeveledAIPlayer<char> {
 private:
-    AIDifficulty difficulty;
     int max_depth = 1;
-    std::mt19937 rng{ std::random_device{}() };
 
     char opponent_symbol() const;
     int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
 
+protected:
+    std::optional<bgf::Move<char>> choose_best_move() override;
+
 public:
-    pyramidsMinimaxPlayer(std::string name, char symbol, AIDifficulty difficulty);
-    std::optional<bgf::Move<char>> choose_move() override;
+    pyramidsMinimaxPlayer(std::string name, char symbol, AILevel level);
 };
 
 
 class pyramidsConsoleUI : public bgf::ConsoleUI<char> {
-private:
-    AIDifficulty prompt_difficulty();   
+  
 
 public:
     pyramidsConsoleUI();

@@ -1,4 +1,4 @@
-#include "pyramids_Game.h"
+#include "pyramids.h"
 #include <algorithm>   
 #include <array>
 #include <iostream>
@@ -92,14 +92,12 @@ std::vector<bgf::Move<char>> pyramidsBoard::get_valid_moves(char symbol) const {
 //                 pyramidsMinimaxPlayer
 // =====================================================
 
-pyramidsMinimaxPlayer::pyramidsMinimaxPlayer(std::string name, char symbol, AIDifficulty difficulty)
-    : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI),
-      difficulty(difficulty) {
-    
-    switch (difficulty) {
-    case AIDifficulty::EASY:    max_depth = 1; break;
-    case AIDifficulty::HARD:    max_depth = 3; break;
-    case AIDifficulty::SO_HARD: max_depth = 9; break;  
+pyramidsMinimaxPlayer::pyramidsMinimaxPlayer(std::string name, char symbol, AILevel level)
+    : LeveledAIPlayer<char>(std::move(name), symbol, level) {
+    switch (level) {
+    case AILevel::EASY:   max_depth = 1; break;
+    case AILevel::MEDIUM: max_depth = 3; break;
+    case AILevel::HARD:   max_depth = 9; break;
     }
 }
 
@@ -141,7 +139,7 @@ int pyramidsMinimaxPlayer::minimax(bgf::Board<char>& sim_board, int depth, bool 
     }
 }
 
-std::optional<bgf::Move<char>> pyramidsMinimaxPlayer::choose_move() {
+std::optional<bgf::Move<char>> pyramidsMinimaxPlayer::choose_best_move() {
     const bgf::Board<char>* board = this->get_board_ptr();
     if (!board) return std::nullopt;
 
@@ -152,7 +150,7 @@ std::optional<bgf::Move<char>> pyramidsMinimaxPlayer::choose_move() {
     if (candidates.empty()) return std::nullopt;
 
     int best_score = std::numeric_limits<int>::min();
-    std::vector<bgf::Move<char>> best_moves; 
+    std::vector<bgf::Move<char>> best_moves;
 
     for (const auto& move : candidates) {
         sim_board->update_board(move);
@@ -168,30 +166,13 @@ std::optional<bgf::Move<char>> pyramidsMinimaxPlayer::choose_move() {
         }
     }
 
-    
     std::uniform_int_distribution<int> dist(0, static_cast<int>(best_moves.size()) - 1);
     return best_moves[dist(rng)];
 }
-
 //========================consoleUI ====================
 
 pyramidsConsoleUI::pyramidsConsoleUI()
     : bgf::ConsoleUI<char>(3) {
-}
-AIDifficulty pyramidsConsoleUI::prompt_difficulty() {
-    std::cout << "Choose AI difficulty:\n"
-              << "1. Easy\n"
-              << "2. Hard\n"
-              << "3. So Hard\n> ";
-    int choice = 1;
-    while (!(std::cin >> choice) || choice < 1 || choice > 3) {
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Invalid choice. Enter 1, 2, or 3: ";
-    }
-    if (choice == 2) return AIDifficulty::HARD;
-    if (choice == 3) return AIDifficulty::SO_HARD;
-    return AIDifficulty::EASY;
 }
 
 std::array<std::shared_ptr<bgf::Player<char>>, 2> pyramidsConsoleUI::setup_players() {
@@ -203,14 +184,14 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> pyramidsConsoleUI::setup_playe
         case bgf::PlayerType::RANDOM:
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
         case bgf::PlayerType::AI: {
-    AIDifficulty level = prompt_difficulty();
-    return std::make_shared<pyramidsMinimaxPlayer>(name, symbol, level);
-}
+            AILevel level = prompt_ai_level(label);
+            return std::make_shared<pyramidsMinimaxPlayer>(name, symbol, level);
+        }
         case bgf::PlayerType::HUMAN:
         default:
             return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
         }
-        };
+    };
 
     return {
         create_player("Player X", 'X'),
@@ -221,12 +202,12 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> pyramidsConsoleUI::setup_playe
 std::optional<bgf::Move<char>> pyramidsConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
-        << "), enter x (0 to 2) and y (0 to 4) : ";
+              << "), enter x (0 to 2) and y (0 to 4): ";
 
     while (!(std::cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 4) {
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Please enter x (0 to 2) and y (0 to 4): ";
+        std::cout << "Invalid input. Please enter x (0 to 2) and y (0 to 4): ";
     }
 
     return bgf::Move<char>(x, y, player.get_symbol());

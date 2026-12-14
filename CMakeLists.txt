@@ -15,4 +15,5 @@ add_executable(gameHub
     src/Word_Game.cpp
     "src/Misere Game.cpp"
     "src/Diamond Game.cpp"
+    "src/Infinity Game.cpp"
 )

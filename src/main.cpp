@@ -6,6 +6,7 @@
 #include "Memory_Game.h"
 #include "Misere Game.h"
 #include "Diamond Game.h"
+#include "Infinity Game.h"
 
 #include <cctype>
 #include <functional>
@@ -94,6 +95,14 @@ vector<GameEntry> build_games() {
           "If the board fills up and no line sums to 15, the game is a draw.\n"
           "Enter your move as: row column number (for example: 0 1 5).",
           play_game<int, NUMBoard, NUMConsoleUI> },
+
+        { "Infinity Tic-Tac-Toe",
+          "Players take turns placing X or O on a 3x3 grid.\n"
+          "The first six moves remain on the board.\n"
+          "Starting from the 7th move, the oldest mark is automatically removed.\n"
+          "The first player to get three marks in a row, column or diagonal wins.\n"
+          "Enter your move as: row column (each from 0 to 2).",
+          play_game<char, InfinityBoard, InfinityConsoleUI> },
 
         { "Memory Tic-Tac-Toe",
           "Same as classic X-O, but every mark is HIDDEN (shown as #) once it is placed.\n"

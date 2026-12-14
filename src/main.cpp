@@ -7,6 +7,8 @@
 #include "Misere Game.h"
 #include "Diamond Game.h"
 #include "Infinity Game.h"
+#include "pyramids.h"
+#include "FourByFour.h"
 
 #include <cctype>
 #include <functional>
@@ -87,6 +89,21 @@ vector<GameEntry> build_games() {
           "The two lines must be in different directions.\n"
           "Enter your move as: row column (from 0 to 4).",
           play_game<char, DiamondBoard, DiamondConsoleUI> },
+
+        { "Pyramids Tic-Tac-Toe",
+          "Played on a pyramid board: 1 square at the top, 3 in the middle row, and 5 at the base.\n"
+          "Players take turns placing X or O in an empty square.\n"
+          "The first player to align three marks horizontally, vertically, or diagonally wins.\n"
+          "Enter your move as: row column (check the board coordinates for each row).",
+          play_game<char, pyramidsBoard, pyramidsConsoleUI> },
+
+        { "Four by Four Tic-Tac-Toe",
+          "Extended version on a 4x4 grid where each player starts with 4 tokens.\n"
+          "Players take turns moving one of their tokens to an adjacent horizontal or vertical empty square.\n"
+          "Diagonal moves and jumping over other tokens are not allowed.\n"
+          "The first player to align three tokens in a row, column, or diagonal wins.\n"
+          "Enter your move as: from_row from_col to_row to_col (each from 0 to 3).",
+          play_game<char, FourByFourBoard, FourByFourConsoleUI> },
 
         { "Numerical Tic-Tac-Toe",
           "Player 1 plays the odd numbers (1, 3, 5, 7, 9), Player 2 plays the even numbers (2, 4, 6, 8).\n"

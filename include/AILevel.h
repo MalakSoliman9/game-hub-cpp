@@ -1,7 +1,6 @@
 #pragma once
 
 // Shared by every game that offers AI difficulty levels.
-// This file is NOT part of the framework: it only EXTENDS it (Open/Closed Principle).
 
 #include "BoardGame_Framework.h"
 #include <iostream>

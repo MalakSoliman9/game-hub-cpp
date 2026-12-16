@@ -18,14 +18,8 @@
 #include <string>
 #include <vector>
 
-using namespace std; // safe here: main.cpp only, after all includes
+using namespace std;
 
-// ============================================================
-// Generic launcher: every game is wired exactly the same way.
-//   T      -> cell type of the game (char, int, ...)
-//   BoardT -> the game's Board class
-//   UIT    -> the game's ConsoleUI class
-// ============================================================
 template <typename T, typename BoardT, typename UIT>
 void play_game() {
     auto ui = make_shared<UIT>();
@@ -36,20 +30,13 @@ void play_game() {
     game.run();
 }
 
-// ============================================================
 // One entry in the menu
-// ============================================================
 struct GameEntry {
     string name;
     string rules;
     function<void()> launch;
 };
 
-// ============================================================
-// THE GAME REGISTRY - to add a game, add ONE entry here.
-// (If a game needs special setup, write its own function and
-//  put it in `launch` instead of play_game<...>.)
-// ============================================================
 vector<GameEntry> build_games() {
     return {
         { "Classic X-O",
@@ -128,24 +115,19 @@ vector<GameEntry> build_games() {
           "Enter your move as: row column (each from 0 to 2).",
           play_game<char, MemoryBoard, MemoryConsoleUI> },
 
-        // Example for a new game:
-        // { "My new game", "rules text...", play_game<char, MyBoard, MyConsoleUI> },
     };
 }
 
-// ============================================================
 // Input helpers (always read whole lines, never leave junk behind)
-// ============================================================
 static bool is_blank(const string& s) {
     return s.find_first_not_of(" \t\r\n") == string::npos;
 }
 
-// Reads an integer in [lo, hi]. Returns false if the input stream is closed.
 bool read_choice(const string& prompt, int lo, int hi, int& out) {
     cout << prompt;
     string line;
     while (getline(cin, line)) {
-        if (is_blank(line)) continue; // leftover newline from a previous cin >> ...
+        if (is_blank(line)) continue;
 
         try {
             size_t pos = 0;

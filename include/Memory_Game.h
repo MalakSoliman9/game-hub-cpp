@@ -12,7 +12,7 @@
 class MemoryBoard : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
-    static constexpr char HIDDEN = '#'; // what the players see for an occupied cell
+    static constexpr char HIDDEN = '#';
 
 public:
     MemoryBoard();
@@ -25,7 +25,6 @@ public:
     std::unique_ptr<bgf::Board<char>> clone() const override;
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 
-    // The key override of this game: hides placed marks from the screen
     std::vector<std::vector<char>> get_display_matrix() const override;
 };
 
@@ -35,7 +34,7 @@ public:
 //   Hard   : perfect memory (never forgets, never makes mistakes)
 class MemoryMinimaxPlayer : public LeveledAIPlayer<char> {
 private:
-    bgf::Player<char> self_probe; // used only to ask the board "is this symbol winning?"
+    bgf::Player<char> self_probe;
     bgf::Player<char> opp_probe;
 
     char opponent_symbol() const;

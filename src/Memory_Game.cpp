@@ -14,8 +14,6 @@ bool MemoryBoard::update_board(const bgf::Move<char>& move) {
     int y = move.get_y();
     char sym = move.get_symbol();
 
-    // Occupied cell => invalid. The player can't see it, so this "reveals" it
-    // to him, and the engine does not switch turns.
     if (!in_bounds(x, y) || board[x][y] != BLANK) {
         return false;
     }
@@ -75,8 +73,8 @@ std::vector<bgf::Move<char>> MemoryBoard::get_valid_moves(char symbol) const {
 }
 
 std::vector<std::vector<char>> MemoryBoard::get_display_matrix() const {
-    // Copy of the real board where every placed mark is replaced by HIDDEN.
-    // The real board (with X and O) stays untouched.
+    // Copy of the real board where every placed mark is replaced by HIDDEN -> The real 
+    // board (with X and O) stays untouched.
     std::vector<std::vector<char>> display = board;
 
     for (int i = 0; i < rows; ++i) {
@@ -176,7 +174,7 @@ std::optional<bgf::Move<char>> MemoryMinimaxPlayer::choose_best_move() {
     }
 
     int best_score = std::numeric_limits<int>::min();
-    std::vector<bgf::Move<char>> best_moves; // all moves tied for the best score
+    std::vector<bgf::Move<char>> best_moves;
 
     for (const auto& move : real_moves) {
         belief->update_board(move);

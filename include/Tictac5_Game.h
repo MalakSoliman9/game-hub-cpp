@@ -11,13 +11,11 @@
 #include <unordered_map>
 #include <vector>
 
-// 5x5 Tic-Tac-Toe: play until only ONE cell is left empty (24 moves).
-// The player with the most three-in-a-row sequences wins.
 class Tictac5Board : public bgf::Board<char> {
 public:
     static constexpr char BLANK = ' ';
     static constexpr int SIZE = 5;
-    static constexpr int MAX_MOVES = 24; // 12 moves for each player
+    static constexpr int MAX_MOVES = 24;
 
     Tictac5Board();
 
@@ -31,14 +29,9 @@ public:
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 };
 
-// Helpers that work on any grid (shared by the Board, the AI and the UI)
-
-// Number of three-in-a-row sequences of `symbol` (overlapping ones all count:
-// 4 in a row = 2 sequences, 5 in a row = 3 sequences).
 int tictac5_count_sequences(const std::vector<std::vector<char>>& grid, char symbol);
 
-// Number of "open pairs": 3-cell windows with two `symbol` marks and one blank
-// (one more move completes a sequence). Used by the AI heuristic.
+// Number of "open pairs": 3-cell windows with two `symbol` marks and one blank (AI heuristic)
 int tictac5_count_open_pairs(const std::vector<std::vector<char>>& grid, char symbol);
 
 // Smart AI: depth-limited Minimax + Alpha-Beta pruning + heuristic evaluation.
@@ -68,7 +61,6 @@ class Tictac5ConsoleUI : public bgf::ConsoleUI<char> {
 public:
     Tictac5ConsoleUI();
 
-    // Prints the grid and then the current score of both players
     void display_board_matrix(const std::vector<std::vector<char>>& matrix) const override;
 
     std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;

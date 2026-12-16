@@ -11,7 +11,7 @@ namespace {
 inline bool is_upper_letter(char c) { return c >= 'A' && c <= 'Z'; }
 inline int idx(char c) { return c - 'A'; }
 
-} // namespace
+}
 
 // ==================== WordDictionary ====================
 
@@ -199,7 +199,7 @@ std::vector<bgf::Move<char>> WordBoard::get_winning_moves() const {
     return moves;
 }
 
-// What would happen if `letter` was placed in the EMPTY cell (x, y)?
+// if `letter` was placed in the EMPTY cell (x, y)
 WordBoard::MoveKind WordBoard::classify_move(int x, int y, char letter) const {
     bool gives_win = false;
 

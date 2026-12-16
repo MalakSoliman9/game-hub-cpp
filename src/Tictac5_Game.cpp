@@ -7,15 +7,12 @@
 
 namespace {
 
-// The 4 directions a sequence can go: right, down, down-right, down-left
 const int DIRECTIONS[4][2] = { {0, 1}, {1, 0}, {1, 1}, {1, -1} };
 
 char other_symbol(char s) {
     return (s == 'X') ? 'O' : 'X';
 }
 
-// Reads the 3 cells starting at (r, c) going in direction (dr, dc).
-// Returns false if the window goes outside the grid.
 bool read_window(const std::vector<std::vector<char>>& grid,
     int r, int c, int dr, int dc, char out[3]) {
     int rows = static_cast<int>(grid.size());
@@ -31,7 +28,6 @@ bool read_window(const std::vector<std::vector<char>>& grid,
 }
 
 
-// Quick static "how promising is this move" score, used only to order the moves
 int move_order_score(const std::vector<std::vector<char>>& g, int x, int y, char mover, char other) {
     int score = 0;
     char w[3];
@@ -59,7 +55,7 @@ std::uint64_t board_key(const std::vector<std::vector<char>>& g) {
     return k;
 }
 
-} // namespace
+}
 
 // ==================== Helpers ====================
 
@@ -307,7 +303,7 @@ std::optional<bgf::Move<char>> Tictac5MinimaxPlayer::choose_best_move() {
     int depth = search_depth(remaining);
 
     int best_score = std::numeric_limits<int>::min();
-    std::vector<bgf::Move<char>> best_moves; // all moves tied for the best score
+    std::vector<bgf::Move<char>> best_moves;
 
     for (const auto& move : candidates) {
         sim_board->update_board(move);

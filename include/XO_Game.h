@@ -1,7 +1,7 @@
 #pragma once
 
-#include "BoardGame_Framework.h" // Your bgf header
-#include "AILevel.h"             // shared AI levels (Easy / Medium / Hard)
+#include "BoardGame_Framework.h"
+#include "AILevel.h"
 #include <array>
 #include <memory>
 #include <optional>
@@ -30,7 +30,7 @@ public:
 //   Hard   : searches the whole game, never makes mistakes (unbeatable)
 class XOMinimaxPlayer : public LeveledAIPlayer<char> {
 private:
-    bgf::Player<char> self_probe; // used only to ask the board "is this symbol winning?"
+    bgf::Player<char> self_probe;
     bgf::Player<char> opp_probe;
 
     char opponent_symbol() const;
@@ -42,7 +42,6 @@ protected:
     double mistake_chance() const override;
 
 public:
-    // The level is optional (Hard by default) so existing code, like the Windows GUI, still works
     XOMinimaxPlayer(std::string name, char symbol, AILevel level = AILevel::HARD);
 };
 

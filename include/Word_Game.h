@@ -9,12 +9,12 @@
 #include <string>
 #include <vector>
 
-// ------------------------------------------------------------
-// Dictionary of valid 3-letter words (loaded once from dic.txt).
-// Besides a plain "is this a word?" table, it keeps a second table that answers
-// the question the AI needs most:
-//     "if a line has two letters and one empty cell, which letters complete a word?"
-// ------------------------------------------------------------
+/* 
+   ------------------------------------------------------------
+   Dictionary of valid 3-letter words (loaded once from dic.txt).
+   Besides a plain "is this a word?" table, it keeps a second table that answers
+   ------------------------------------------------------------
+*/
 class WordDictionary {
 private:
     bool word_[26][26][26] = {};
@@ -24,24 +24,17 @@ private:
     void add_word(const std::string& word);
 
 public:
-    // Loads dic.txt (tries ".", "..", "../.." and "../../.." relative to the working folder).
-    // Throws std::runtime_error with a clear message if the file cannot be found.
     static std::shared_ptr<const WordDictionary> load_shared(const std::string& file_name = "dic.txt");
 
     bool is_word(char a, char b, char c) const;
 
-    // Letters (as a bit mask, 'A' = bit 0) that complete a word when the cell at `missing`
-    // (0, 1 or 2 inside the line) is empty and the other two cells contain `first` then `second`.
     std::uint32_t completions(int missing, char first, char second) const;
 
     std::size_t size() const { return count_; }
 };
 
-// ------------------------------------------------------------
-// Word Tic-Tac-Toe board: 3x3 grid, players place ANY letter in an empty cell.
-// The first player who makes a valid 3-letter word in a row, column or diagonal wins.
 // Words are read left-to-right, top-to-bottom (both diagonals read from the top row).
-// ------------------------------------------------------------
+
 class WordBoard : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
@@ -80,9 +73,6 @@ public:
 };
 
 // ------------------------------------------------------------
-// Smart AI with levels. With 26 letters to choose from, perfect play almost always ends in a
-// draw, so a win only comes from the opponent running out of SAFE moves (moves that do not
-// hand the other player a word) or blundering. The levels:
 //   Easy   : takes a win if it sees one, otherwise plays random letters (+ 30% random mistakes)
 //   Medium : takes a win, otherwise plays a random SAFE move (+ 15% random mistakes)
 //   Hard   : takes a win, otherwise Minimax-searches the SAFE moves and plays the one that

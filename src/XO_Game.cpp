@@ -84,8 +84,6 @@ char XOMinimaxPlayer::opponent_symbol() const {
     return (this->symbol == 'X') ? 'O' : 'X';
 }
 
-// How many moves ahead the AI looks. The whole X-O game has at most 9 moves,
-// so 9 means "search everything".
 int XOMinimaxPlayer::search_depth() const {
     switch (level) {
     case AILevel::EASY:   return 2;

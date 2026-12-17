@@ -18,4 +18,6 @@ add_executable(gameHub
     "src/Infinity Game.cpp"
     src/FourByFour.cpp
     src/pyramids.cpp
+    src/sus.cpp
+    src/four_in_a_row.cpp
 )

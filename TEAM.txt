@@ -1,23 +1,25 @@
-SECTION:       S25,26,27,28
+SECTION:                S25,26,27,28
 
-ZIP_FILE:      A3_S25,26_Part2_Maya_20250012_20251200_20250689_20250667.zip
+ZIP_FILE:               A3_S25,26_Part2_Maya_20250012_20251200_20250689_20250667.zip
 
-ID1:           20251200
-NAME1:         Sohila Ayman Mostafa
-FILES1:        numerical.h, numerical.cpp, FourByFour.h, FourByFour.h, pyramids.h, pyramids.cpp
+ID1:                    20251200
+NAME1:                  Sohila Ayman Mostafa
+FILES1:                 numerical.h, numerical.cpp, FourByFour.h, FourByFour.h, pyramids.h, pyramids.cpp
 
-ID2:           20250689
-NAME2:         Mai Khaled Gomaa
-FILES2:        Memory_Game.h, Memory_Game.cpp, Misere Game.h, Misere Game.cpp, Diamond Game.h, Diamond Game.cpp, Infinity Game.h, Infinity Game.cpp 
+ID2:                    20250689
+NAME2:                  Mai Khaled Gomaa
+FILES2:                 Memory_Game.h, Memory_Game.cpp, Misere Game.h, Misere Game.cpp, Diamond Game.h, Diamond Game.cpp, Infinity Game.h, Infinity Game.cpp 
 
 
-ID3:           20250012
-NAME3:         Ahmed Osama Mohamed
-FILES3:        numerical.h, numerical.cpp, Four-in-a-row.h, Four-in-a-row,cpp, sus.h, sus.cpp
+ID3:                    20250012
+NAME3:                  Ahmed Osama Mohamed
+FILES3:                 numerical.h, numerical.cpp, Four-in-a-row.h, Four-in-a-row,cpp, sus.h, sus.cpp
 
-ID4:           20250667
-NAME4:         Malak Mahmoud Saad El-Din
-FILES4:        Memory_Game.h, Memory_Game.cpp, main.cpp, Tictac5-Game.h, Tictac5_Game.cpp, Word_Game.h, Word_Game.cpp
+ID4:                    20250667
+NAME4:                  Malak Mahmoud Saad El-Din
+FILES4:                 Memory_Game.h, Memory_Game.cpp, main.cpp, Tictac5-Game.h, Tictac5_Game.cpp, Word_Game.h, Word_Game.cpp
+
+ALL TEAM MEMBERS:       GUI
 
 GITHUB:        https://github.com/MalakSoliman9/game-hub-cpp.git
-VIDEO_GUI: 
+VIDEO_GUI:     https://drive.google.com/file/d/119VoVCKnCImRs_FVMFE2GWwBmHjvmKY6/view?usp=drive_link

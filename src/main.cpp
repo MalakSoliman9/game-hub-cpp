@@ -1,14 +1,17 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
+#include "sus.h"
+#include "four_in_a_row.h"
 #include "Tictac5_Game.h"
 #include "Word_Game.h"
-#include "numerical.h"
-#include "Memory_Game.h"
 #include "Misere Game.h"
 #include "Diamond Game.h"
-#include "Infinity Game.h"
 #include "pyramids.h"
 #include "FourByFour.h"
+#include "numerical.h"
+#include "Infinity Game.h"
+#include "Memory_Game.h"
+
 
 #include <cctype>
 #include <functional>
@@ -44,6 +47,21 @@ vector<GameEntry> build_games() {
           "The first player to get three marks in a row, column or diagonal wins.\n"
           "Enter your move as: row column (each from 0 to 2).",
           play_game<char, XOBoard, XOConsoleUI> },
+
+        { "SUS",
+          "Players take turns placing either an S or a U in an empty cell of a 3x3 grid.\n"
+          "Each player keeps using the same letter on every turn.\n"
+          "A player scores a point for every S-U-S sequence he creates (row, column or diagonal).\n"
+          "The game ends when the board is full; the player with the most S-U-S sequences wins.\n"
+          "Enter your move as: row column (each from 0 to 2).",
+          play_game<char, SUSBoard, SUSConsoleUI> },
+
+        { "Four-in-a-row",
+          "A 6x7 grid (six rows, seven columns). Players take turns placing a mark in a column;\n"
+          "the mark falls to the lowest available cell of that column.\n"
+          "The first player to get four of his marks in a row (horizontally, vertically or diagonally) wins.\n"
+          "Enter your move as: column (0 to 6).",   // غيّريها لو الـ UI بتاع زميلك بيطلب حاجة تانية
+          play_game<char, FourInARowBoard, FourInARowConsoleUI> },  
 
         { "5x5 Tic-Tac-Toe",
           "Players take turns placing X or O on a 5x5 grid until only one cell is left empty (24 moves).\n"
